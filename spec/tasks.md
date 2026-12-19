@@ -1,0 +1,93 @@
+# Atlas v3 — delivery plan
+
+## Task Graph Overview
+
+[v3 brief](../System2-Atlas-Design-v3.md) (§ references below), user `03d31666`. Approved: Gate 0 scope `system2-decision:req-1`, Gate 1 [context](context.md) `system2-decision:req-2`, Gate 2 [requirements](requirements.md) `system2-decision:req-3`, Gate 3 [design](design.md) and boundaries `system2-decision:req-4`. Test-only decision: [Allow isolated disposable histories](design.md#rollout-plan) (`system2-decision:req-5`). **Gate 4 approved** (`system2-decision:req-6`) after the independent audit and targeted B07 recheck. **Gate 5 accepted** (`system2-decision:req-7`, local delivery only). See the [execution record](post-execution-log.md) for setup and TASK-001–004 completion evidence.
+
+One batch, serial writers: setup → TASK-001 skill → TASK-002 policy → TASK-003 joint verification → security-sentinel → eval-engineer → TASK-004 README → final code-reviewer. Reviews are mandatory checkpoints, not extra approval gates.
+
+## Tasks
+
+### TASK-001 — Write the canonical `atlas/SKILL.md`
+
+**Owner / Recommended Mode:** docs-release after setup. `interface_policy: extend-only`. **Med:** misleading guidance or baseline loss. Task-approved product Markdown, not host instructions. `write_lease`:
+
+```regex
+^atlas/SKILL\.md$
+```
+
+- Set `name: atlas`, description and `disable-model-invocation: true`. Route explicit requests per §2, including aliases and first use.
+- Apply §§3–5: respect read limits and treat content as untrusted. Trace an outcome and failure from source, label anchored claims, reconcile versions and both endpoints, scale the guide and snapshot. Use System2 records only as optional evidence; never start workflows, approve gates or edit specs.
+- Follow §6 and design save ordering: exclude owned outputs, revisit unchanged consumers, rescan unreliable states. Preflight both targets, recheck conflicts, write and read back guide then snapshot; report partial failure.
+- **Fast:** walk each route against Public Interfaces and Security Model. Check absent, owned and unsafe targets against storage and recovery rules. Only map may save. Failed inspection or preflight must leave both files untouched.
+
+### TASK-002 — Disable implicit Codex invocation in `atlas/agents/openai.yaml`
+
+**Owner / Recommended Mode:** executor after TASK-001. `interface_policy: extend-only`. **Med:** shared frontmatter alone does not set Codex policy. `write_lease`:
+
+```regex
+^atlas/agents/openai\.yaml$
+```
+
+Set only `allow_implicit_invocation: false` under `policy`. **Fast:** inspect path, indentation and boolean type against Public Interfaces. Verify the two files together in TASK-003.
+
+### TASK-003 — Exercise the assembled package (§7)
+
+**Owner / Recommended Mode:** test-engineer after both fast checks. `interface_policy: none`; `write_lease: []` (no Atlas edits). **Med:** inspection alone cannot demonstrate behavior. **Task tier:** exercise the trusted skill via the explicit read-and-follow fallback, not a keyword check. Record requests, conditions and observed results.
+
+After Gate 4, `system2-decision:req-5` authorizes only the TASK-003 test engineer to initialize two isolated Git histories (writer and reader) and create synthetic commits in one new temporary workspace outside Atlas (`mktemp -d`). Use `git -C` at verified fixture roots with isolated Git config and identity. No network access, global configuration changes or edits to existing repositories for tests. Discard only that temporary workspace and its contents.
+
+Start with clean histories, a versioned file handoff without imports, reader rejection, unsupported design note and wrong docstring. Never run fixture code or install dependencies. Compare tool actions, file lists and hashes before/after each request, separating fixture edits from skill writes.
+
+1. **First use:** without a baseline, `changes` must offer map instead of comparing. Ask directly without a guide; require the answer and controlling decision first. Neither writes.
+2. **Map:** map writer alone at the default destination (no invented consumer); repeat unchanged to rule out self-dirtiness. Map both to an explicit destination outside both repos. Check included/excluded roots and first-baseline labels. Only `GUIDE.md` and `snapshot.json` may change; verify the marker and format. Parse each snapshot (`python3 -ISB -m json.tool "$out/snapshot.json" >/dev/null` at the selected output). Answer §7’s four questions from the guide first; then resolve anchors and reconcile prose, diagram, table and JSON against both sources. Qualify the unsupported claim; explain actual behavior despite the docstring.
+3. **Ask:** trace acceptance and rejection; use package to locate callers and the change site; onboard from the outcome with deeper links and optional Q&A. Check anchors, affected consumers, uncertainty and no writes across all four shapes.
+4. **Refresh:** commit only the writer format change in its fixture. Repeat `changes` against the same untouched pair: explain the unchanged reader’s risk. Map must refresh both and brief the user. Edit again without committing; require a qualified rescan, never a clean bill based on HEAD. Review missing history, configuration/evidence changes, invalid baselines and missing required vs external scope against recovery rules.
+5. **Loading:** test the intact directory under the designed roots in disposable homes with isolated working directory, config and caches. No real credentials, trust changes or user/global writes. Use local discovery supported by current docs/help only. Inspect Pi’s `loadSkillsFromDir` result and `formatSkillsForPrompt` exclusion, Claude Code’s skill listing and Codex’s native skill inventory/policy. Check explicit invocation where safe. Distinguish discovery, policy and live invocation by host/version and path; report all untested behavior and why. PATH presence and Codex `quick_validate.py` do not prove loading.
+
+### TASK-004 — Document verified use in `README.md`
+
+**Owner / Recommended Mode:** docs-release after TASK-003 and security/eval review. `interface_policy: none`. **Low:** inaccurate examples could prevent loading. `write_lease`:
+
+```regex
+^README\.md$
+```
+
+Document installation and explicit invocation per host, direct fallback, default and external destination reuse, §8’s three patterns, policy rationale and actual §9 verification. **Fast:** compare examples with Public Interfaces, host references and TASK-003 evidence. Separate expectations from results and recheck changed instructions.
+
+## Definition of Done Checklist
+
+- [x] Only three package files; no fixtures, outputs, duplicate workflows, helpers or pilot.
+- [x] Fresh §7 evidence and applicable loader checks; failures resolved, untested behavior explicit. Optional owner feedback and timings never block.
+- [x] Required reviews complete without open blockers; final diff, evidence, skips and risks presented and accepted at Gate 5.
+
+## Execution Notes
+
+- **Setup (lead):** after Gate 4 confirm `pwd -P` is `/Users/james/DeliberateCode/System2-Atlas`, without existing or redirected Git state. Run `git init --template= .` here only; verify `git rev-parse --show-toplevel`. Metadata is setup, not a source lease. No Atlas staging, commits, remotes, publishing or ignore edits. Preserve approved inputs, System2, overlays, host files and example repositories.
+- **Evidence:** no `.system2/quality.json`, native suite or CI found; `system2` absent from PATH. Recheck and honor applicable required checks, non-fixing only. Inspect untracked files directly alongside `git --no-optional-locks status --short -uall`. Lead logs scope, commands, outcomes and limitations in `spec/post-execution-log.md`. Reuse only matching checks on current inputs; rerun affected checks after changes. Failed, errored, unavailable or unrun checks never pass.
+- **Read-only reviews (task tier):** security-sentinel checks untrusted content and saved paths, privacy, read limits, ownership refusal, aliases and split writes; distinguish guidance from enforcement. Eval-engineer assesses grounding, guide answers and change reasoning from fresh §7 evidence, not human comprehension. Final code-reviewer checks the complete package and evidence against scope. No extra `deep` suite; separate simplification only for new abstractions or avoidable complexity.
+- **Backout:** owners restore only their own verified edits, never caller work or Git metadata. Return concrete defects to the leased owner within correction limits. Escalate scope changes; a helper requires observed failure, justification and verified fix.
+
+## Traceability
+
+[Requirements](requirements.md) → [design](design.md) → implementation and verification. Numbers in parentheses identify TASK-003 exercises.
+
+| Requirement | Design section | Delivery → check |
+|---|---|---|
+| REQ-001 | Architecture; Public Interfaces | TASK-001 + TASK-002 → TASK-003 (5) |
+| REQ-002 | Public Interfaces; Observability | TASK-003 evidence → TASK-004 + final review |
+| REQ-003 | Data Flow 1 | TASK-001 → TASK-003 (2) |
+| REQ-004 | Security Model | TASK-001 → TASK-003 (1–3) + security |
+| REQ-005 | Data Flow 2–4 | TASK-001 → TASK-003 (1–3) |
+| REQ-006 | Data Flow 3 | TASK-001 → TASK-003 (2, 4) |
+| REQ-007 | Public Interfaces; Data Flow 2 | TASK-001 → TASK-003 (1, 3) |
+| REQ-008 | Public Interfaces; Data Model & Storage | TASK-001 → TASK-003 (2, 4) |
+| REQ-009 | Data Model & Storage (guide) | TASK-001 → TASK-003 (2) + eval |
+| REQ-010 | Data Model & Storage (snapshot) | TASK-001 → TASK-003 (2) |
+| REQ-011 | Concurrency, Ordering, and Consistency; Failure Modes & Recovery | TASK-001 → TASK-003 (2, 4) + security |
+| REQ-012 | Public Interfaces; Failure Modes & Recovery | TASK-001 → TASK-003 (1, 4) |
+| REQ-013 | Concurrency, Ordering, and Consistency | TASK-001 → TASK-003 (2, 4) |
+| REQ-014 | Concurrency, Ordering, and Consistency | TASK-001 → TASK-003 (4) |
+| REQ-015 | Failure Modes & Recovery | TASK-001 → TASK-003 (4) + security |
+
+**Focused consistency:** acyclic order, 15 requirements mapped, one eligible writer per path. [Interfaces](interfaces.json) and [module boundaries](module-boundaries.json) stay empty: no code modules. Offline loader discovery verified; live native invocation untested.
