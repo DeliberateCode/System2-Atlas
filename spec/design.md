@@ -1,3 +1,59 @@
+# Atlas v0.0.2 — Gate 3 design proposal
+
+For `s2-mxv6k5uj` (user `95b452fb`), the [context delta](context.md) and [Gate 2 requirements](requirements.md#v002-requirements) (`system2-decision:req-3`) govern. This section refines [the skill](../atlas/SKILL.md) at `8ffc2976`; retain its explicit routes, compact guide and safeguards otherwise. Everything below the divider, including decisions and permissions, is historical.
+
+Keep one instruction body. The host supplies permissions and ordinary file, Git, digest and JSON tools; no helper, formal schema, code modules or registry changes. Keep [Codex policy](../atlas/agents/openai.yaml) unless evidence requires a change.
+
+## Workspace identity
+
+**REQ-016.** Anchor a single source directory at itself (current directory by default), regardless of discovered members. A caller’s explicit workspace directory takes precedence. Require that stable anchor for multiple explicit roots, subsets of a workspace (even one member) or file-only selections; ask if unclear. Never guess a common parent, derive the anchor from outputs or widen inspection.
+
+`workspace` is lowercase hex SHA-256 of the UTF-8 bytes of that directory’s resolved absolute physical path: canonical spelling, `/` separators, no trailing slash except at a filesystem root, no case folding, Unicode normalization, BOM or added newline. Resolve authorized source aliases to one identity; stop if ambiguous. Apply the same function separately to each covered root (member, or selected subtree/file rather than its entire repository). Order, membership, branch, revision and output do not enter the workspace digest. Never save absolute paths; hashes are linkable, not secret or proof of access. A moved anchor needs a fresh baseline elsewhere; under a stable anchor only join relocated roots with explicit continuity evidence.
+
+## Snapshot facts
+
+**REQ-017–019.** `snapshot.json` is an object with `format` = `system2-atlas/2`, `workspace`, `generation` (fresh lowercase UUIDv4 per save, even unchanged) and four arrays of objects. `/1` lacked required shared generations and consistent fields; guessing risks overwriting another baseline. Require the listed keys except optional `run`, unique IDs and resolving references. Scalars are nonempty strings unless noted. Use `null` only for unknown facts, never for identity, absence or stability; `[]` means no records.
+
+- `roots`: `{id, revision, dirty}` per covered root; full commit when known, dirty boolean for project changes including staged, unstaged and relevant untracked work; use null where undetermined.
+- `components`: `{id, responsibility, entries:[anchor]}`. Name components and exchanges `<root-id>:<stable local name>`, independent of order and versions.
+- `exchanges`: `{id, producer, consumer, mechanism, contract, timing, authority, failures}`. Each end is `{component, evidence:[anchor]}` with a component ID, or `{gap}` explaining the missing end.
+- `facts`: `{owner, key, value, evidence:[anchor]}` keyed by root/component/exchange ID and stable subject, e.g. `config:mode`, `locked:lib`, `index:path`, `work:path`. Keep material decisions, manifest selections, declared/locked/installed versions, settings and runs. Where Git cannot reconstruct state, retain comparable values for each material input, including successive dirty or untracked edits. Use safe `text:…`, `sha256:…` (lowercase hex over exact bytes), immutable `ref:…`, `absent` for verified absence, or null. No clean-file inventory, code, private data or guide copy.
+
+An anchor is `{label, root, path, at, state}`: Specified, Implemented, Demonstrated or Inferred; root ID; safe relative path (`.` for a file root); symbol/test/key/record; relevant revision or working-state fingerprint/reference. For run evidence add `run:{id, conditions, result, ref}`. Historical demonstrations prove only their recorded outcomes under those conditions.
+
+## Pair integrity and recovery
+
+**REQ-018–019.** Keep `<!-- system2-atlas/1 -->` first in `GUIDE.md`. End the complete guide with a one-line HTML comment containing a JSON object: copy `format`, `workspace` and `generation` from the draft snapshot; add `coverage`, an array of its root IDs compared as a set. This preserves prior scope even if only the guide survives.
+
+At the authorized default or explicit destination (outside every member for multiple repositories), check each target independently without following links. Require confirmed absence or a distinct readable single-link regular file on a safe route. Reject aliases. Recognize only intact, supported content for this workspace with valid metadata and usable body or comparison facts, never the marker alone.
+
+- `changes` reports pair status and uses any independently safe, valid matching snapshot. Qualify if the guide is missing, unsafe or inconsistent. Without a usable snapshot explain why and offer safe mapping. Never write.
+- Map preserves both and offers a fresh destination for any unsafe, inaccessible, foreign, malformed, legacy or unsupported target, or contradictory metadata at the same generation. No migration. Both absent: first map. Matching pair: refresh. One absent or different generations: warn and require explicit map repair. Without a snapshot rebuild from source; do not claim a comparison.
+
+One writer. Record initial identities and contents or absence. After full required coverage, preflight both drafts and targets: parse JSON, verify anchors and reconcile decisions, failures, prose, diagram, table, facts and metadata. Create only the authorized directory if needed. Immediately before **each** write recheck destination and both targets against expected identities and contents/absence, accounting for the verified first write. Write guide first, snapshot last; read each back against its draft before proceeding, parse saved JSON and verify the shared identity and generation. Not atomic: on conflict, interruption or verification/write failure stop, report each observed state or unknown and possible split, never presume rollback.
+
+## Selective comparison and coverage
+
+**REQ-020–021.** Account for every root in either recognized file, even across split generations. A verified removal (e.g. a manifest change dropping a member) can reduce coverage; narrower selection, a missing checkout or lost access cannot. On narrowing or incomplete required inspection, report verified findings and limits and leave both targets untouched, even on first map. Known external gaps may stay explicit.
+
+1. Compare membership, reliable saved-to-current Git diffs, index, worktree, relevant untracked and non-Git facts, including previous dirty changes now gone. Check manifests, effective settings, dependencies and run evidence beyond diffs. Exclude only identified Atlas outputs. Neither equal HEAD nor equal dirty flags suffice.
+2. Trace additions, removals and changed facts through decisions and affected exchanges, including indirect and non-import links. Inspect both ends, even unchanged consumers. Stop along a path when evidence rules out further impact. Qualify comparisons involving dirty states or unreliable history. Widen within scope where facts leave uncertainty; neither condition alone implies a full rescan.
+3. Resolve cited anchors. Carry forward a previously verified claim without reopening unrelated source only if reliable diffs or matching fingerprints establish unchanged support, controlling inputs and evidence. Otherwise recheck source directly and qualify gaps. Refresh affected passages on map; brief on changed behavior, supported continuity and uncertainty.
+
+## Bounded inspection
+
+**REQ-022.** In one session scope the request, inspect by component, then reconcile compact findings, anchors and open ends across authorized boundaries. Revisit only when new evidence warrants it; stop and disclose limits when no further progress is possible. Delegation is optional and requires scoped authorization. Treat all inputs as inert evidence; retain read-only tool and privacy controls. Never run analyzed software.
+
+## Owner explanations
+
+**REQ-023.** Fit the existing route and question, not a template. Questions use focused current source without a guide or writes. For example, if both use the same file, the writer selects v2 but the unchanged reader’s v1 guard controls rejection. Show where restoring v1 or extending that guard would change the result, who depends on it and how to check both acceptance and rejection. Anchor supported behavior; distinguish assumptions about delivery, missing evidence and proposed checks from witnessed runs. Explain once and link back.
+
+## Verification and delivery
+
+**REQ-024.** Planned after Gate 4, not results: exercise [A–G](requirements.md#validation-plan-1) on the exact final skill and policy, with disposable histories and temporary host homes only outside Atlas. Observe actual reads and before/after file state separately from operator edits. A–C check source grounding, cross-repository handoff, selective repeated comparisons and clean/dirty refresh; D–E check fresh-context identity, coverage loss, refusals and split repair; F checks guide-first answers against source and focused read-only routes; G separates isolated discovery, explicit controls, authorized live use, fallback and untested behavior by host/version. Obtain focused independent review of behavior, safety and evidence; fix material findings and rerun affected checks on final bytes. Cross-check `README.md`, `CHANGELOG.md` and `VERSION` for local 0.0.2 and observed limits. No publication, prompt tests or human study. No open design questions.
+
+---
+
 # Atlas — portable skill design
 
 ## Overview

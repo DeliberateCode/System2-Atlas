@@ -1,5 +1,25 @@
 # System2-Atlas — Gate 1 context
 
+## v0.0.2 — Gate 1 context delta (draft)
+
+User `95b452fb` and Gate 0 `system2-decision:req-1` for Pi objective `s2-mxv6k5uj` govern this update under standard gates. The v3 brief and v0.0.1 records (including everything below the divider) are history, not current authority. Decision and finding numbers are local to each effort.
+
+Technical owners who delegate implementation need to know what changed **in behavior**, not which files changed. If a writer changes format, why might an unchanged reader now reject its output? Where could the owner intervene, and what would verify the fix?
+
+- **F1:** Reproduce a non-sensitive source workspace ID across sessions, independent of membership, revision and output destination. Cover explicit roots, same-named workspaces and relocation without silently assuming identity.
+- **F2:** Keep snapshots compact and usable by a fresh session. Preserve comparable facts for successive dirty edits, dependencies, configuration and runs; distinguish unknowns. Never silently reinterpret legacy data.
+- **F3:** Detect guide and snapshot generations that disagree. Let `changes` use a valid matching snapshot independently. Repair only recognized, safe outputs via map; retain verified guide-first, snapshot-last writes, not atomicity.
+- **F4:** Follow changed facts through affected exchanges, including unchanged consumers. Stop where evidence shows behavior is unaffected; widen inspection within scope when uncertain. Lost access is not deletion.
+- **F5:** Work in bounded passes within one session. Report coverage limits; never replace a broader baseline after incomplete inspection.
+- **F6:** Use existing operations to explain the mechanism, who decides, what must hold, alternate outcomes, what would change them, where to intervene and how to verify it. Anchor claims and gaps in evidence.
+- **F7:** Exercise the final skill. The 99-line skill at `8ffc2976` (`50d618fe3c49`) differs from the [exercised revision](post-execution-log.md) (`7d4150848f7b`, SHA-256 prefixes); the Codex policy is unchanged.
+
+**Acceptance A–G (planned, not results):** Map a disposable writer alone without inventing a consumer, then include a separate non-importing reader and an unrelated component. Check selective repeated `changes`, refresh and successive dirty edits; external output and identity across fresh contexts and membership changes; split-save recovery and unsafe-target refusals. Check owner answers against source and verify no writes for questions or comparisons. Check discovery and invocation where available on Pi, Claude Code and Codex; distinguish direct fallback from native use. Obtain independent review, fix material findings, recheck affected behavior and report observed limits. Update `README.md`, `CHANGELOG.md` and `VERSION` for 0.0.2.
+
+**Limits:** Keep the standalone, explicitly invoked `atlas/SKILL.md` and `atlas/agents/openai.yaml` (change policy only for demonstrated need). Only map writes `GUIDE.md` and `snapshot.json`. Preserve scope, privacy and ownership safeguards. No runtime helpers, infrastructure, migration, extra artifacts, prompt tests, mandatory delegation or human study. Disposable Git histories, synthetic commits and temporary host homes only outside Atlas after Gate 4. No unrelated repositories, execution of analyzed software, persistent setup, Atlas staging or commits, push, merge or publication.
+
+---
+
 ## Problem Statement
 
 A technical owner who did not write the software needs to explain an outcome and judge the impact of a change. Fluent but incorrect documentation and exchanges across separately versioned repositories can hide the decision that matters. The [v3 brief](../System2-Atlas-Design-v3.md) is authoritative; section references below refer to it.

@@ -4,6 +4,18 @@ All notable changes to System2-Atlas will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.2] - 2026-12-20
+
+### Changed
+
+- **Breaking snapshot format:** `system2-atlas/2` ties the snapshot and guide to a stable workspace directory and a shared save generation. Keep `system2-atlas/1` files and map to a fresh destination; no in-place migration.
+- `changes` reports the pair’s status and can use a valid matching snapshot independently. Repairing a missing file or mismatched generations requires explicit `map` or `refresh` and full required inspection.
+- Incremental review follows changes in source, configuration and dependencies through unchanged consumers, including across successive uncommitted edits. Explanations show what would change an outcome, where to intervene and how to check it.
+
+### Verification notes
+
+- [Pi fallback exercises and offline host checks](README.md#what-was-verified-for-002) covered the updated skill. One guide overstated what a recorded run ruled out. Live native invocation and real write interruptions remain untested.
+
 ## [0.0.1] - 2026-12-19
 
 Initial System2-Atlas skill package.
