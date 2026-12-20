@@ -146,3 +146,29 @@ Normal review of the full nine-file working diff and unchanged policy against 8f
 - A–G on recorded final bytes: clean, dirty, configuration, separate membership and missing access comparisons, split and refusal cases, guide-first evaluation, no writes on questions/changes, offline discovery and direct fallback. No material security or review blockers. One observed evidence overstatement disclosed; read scope self-reported. Path hashes are linkable, writes sequential, old artifacts preserved. No demonstrated real interruption, failed readbacks, exhaustive alias tests, live native use, cross-model or production-scale guarantees. Quality runner had zero checks; acceptance relies on specific evidence above.
 
 **Accepted locally** — 2026-12-20 03:22:03 UTC, Gate 5 `system2-decision:req-6` for `s2-mxv6k5uj` (“Accept local delivery”). TASK-005–007 closed with the limits above. Leave changes unstaged; no commit, push, merge or publication.
+
+### PR #1 · TASK-008 · 2026-12-20 UTC
+
+Pi `s2-mxvatadi`, user `09efb48c`. Clean PR head `472005b`, skill 6d531ef8659e (126 lines, 17,508 bytes). The changelog hash 81413e47 differs from 4979565f solely by removing the local-only status line; restoring it in memory reproduced the prior digest. Gate 0 `system2-decision:req-1` reused Gates 1–3 from the preceding delivery. Task-planner addendum e4e0562932df: independent spec-audit complete (A01–12, B01/03–09, B02 N/A, C01–04), no repairs. Gate 4 `system2-decision:req-2` at 03:46 approved TASK-008; A–D replace the previous full rerun for this correction only. No PR write until Gate 5.
+
+Plan: docs-release skill patch → test-engineers A–D → security (workspace file boundaries), eval (claim and identity fidelity), docs accuracy, independent final review including minimality. No executable abstractions, separate simplification or deep suite. Quality discover: no configured checks.
+
+Docs-release implementation: `atlas/SKILL.md` only, four existing lines, no symbols, interface change, new tests or numerical budget. One pretest tightening removed a blanket rekey rule; reuse valid IDs only with evidence. Final SHA-256 `819f0241bc6941350a12b513fc42b1408f360c29b22ed927dc15f82944c550ff`, 126 lines/18,048 bytes. Lead verified lease, readback, diff --check and fast tier (zero checks).
+
+A/B baseline: test-engineer set up one private non-Git lab, clean synthetic writer ec5c1c44 and reader 322da175. Fresh blind direct fallback mapped lab into external notes. Only the pair appeared (guide 22af4b29, snapshot 9dacfdd2, generation 93be6c7e). Lead checked both sources, settings and observation, JSON, /2 IDs and coverage footer: two members plus two independent file roots with path `.`, null Git fields and SHA-256 states. RUN-17 showed manual v1 input returned 7; both guide and snapshot explicitly left publisher execution unknown.
+
+A–D: operator changed only settings.json v1→v2 (9a2df226→25f57024). A new blind agent ran changes: the next write uses v2; unchanged read.py:8–9 rejects it, old v1 files still work. All 57 inventory entries incl Git metadata and output hashes unchanged. A third fresh context refreshed only GUIDE.md/snapshot.json (c85ea341/091b1ec1, generation 5c75bd2b); RUN-17 remained qualified. Lead compared both parsed pairs: same workspace, four roots, two component IDs, one exchange and four unique (owner,key) pairs. Each snapshot 5,908 bytes; nine anchor occurrences, four distinct. No duplicate fact records; inline references repeat across entries, endpoints and facts. No registry or size target. Checks: isolated Git status/rev-parse/diff, find, SHA-256s, json.tool, metadata, anchors, values and source review. Same skill hash throughout. No fixture code executed, no prior matrix or host rerun. Task tier: zero configured checks.
+
+Security-sentinel: read-only diff, hash and evidence review passed. File roots grant no access; ownership, privacy and recovery unchanged. Guidance, not enforcement.
+
+Eval-engineer: refreshed outputs, hashes, clean Git roots and source checked independently; prior generation compared by lead. No material gap. Repeated inline evidence supports distinct required fields.
+
+Test-engineer removed only the private fixture after identity and inventory checks; lead verified absence.
+
+Docs-release accuracy check: README, CHANGELOG and VERSION still accurate, unchanged from 472005b. Historical limitations retained.
+
+Final code-reviewer: normal review vs 472005b found all four replacements necessary and no material defects or new procedures. Verified final skill hash and diff; relied on A–D records, not a rerun.
+
+**Gate 5 · 03:40–04:05 UTC.** TASK-008 complete: skill plus spec/tasks.md and this log only. Focused A–D passed on the final bytes, no material review findings, temporary resources removed. No blockers, other overrides, formal boomerangs or regression cycles. Roles and skips above; no repo-governor repeat (unchanged tree and tooling), new architecture, incident or tooling roles. Not a scale, live-host or rename test; repeated inline evidence retained for /2 compatibility.
+
+**Accepted 04:05:48 UTC**, `system2-decision:req-3` for `s2-mxvatadi`: commit these three files and push to PR #1 on `atlas/v0.0.2` only. No merge or release.

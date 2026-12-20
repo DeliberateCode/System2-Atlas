@@ -37,7 +37,7 @@ Use the caller's explicit workspace directory as the **anchor**. Require one for
 
 Compute `workspace` as lowercase hex SHA-256 of the UTF-8 bytes of the anchor's resolved absolute physical path: canonical spelling, `/` separators, no trailing slash except at a filesystem root, no case folding, Unicode normalization, BOM or added newline. Resolve authorized source aliases to one identity; stop if ambiguous. Never save absolute paths. Hashes are linkable, not secrets or proof of access.
 
-Membership, order, branch, revision and destination don't enter this ID. Hash each covered source root **separately** by the same rule: each selected repository or workspace member, or the selected subtree/file instead of its enclosing repository. A selected repository can be both anchor and root; an anchor that merely groups members isn't a root. A moved anchor needs a fresh baseline elsewhere. Under a stable anchor, link relocated roots only with explicit continuity evidence.
+Membership, order, branch, revision and destination don't enter this ID. Hash each covered root **separately** by the same rule: each selected repository or member, or the selected subtree/file instead of its repository. For material workspace evidence outside member roots, use each authorized, in-scope file as a root (path `.`), not a member. Keep its safe facts on map and compare them even if all members are clean. A selected repository can be both anchor and root; an anchor that merely groups members isn't a root. A moved anchor needs a fresh baseline elsewhere. Under a stable anchor, link relocated roots only with explicit continuity evidence.
 
 ### Check the saved pair (map and changes)
 
@@ -72,7 +72,7 @@ Put a label and anchor beside each consequential claim. Cite a scope-relative pa
 
 - **Specified** — a cited intended rule.
 - **Implemented** — reachable source, under the stated conditions.
-- **Demonstrated** — an identifiable run or result, only for what it records under its conditions. A test definition isn't a passing run.
+- **Demonstrated** — an identifiable run or result, only for what it records under its conditions. A test definition isn't a passing run. An omission rules out an event only if the record is known to capture every such event. Otherwise, whether it occurred is **unknown**.
 - **Inferred** — name the assumption and its basis.
 
 If System2 records are present, discover them through local layout conventions. Approved specs and designs support **Specified**; recorded gate results and regression observations support **Demonstrated** only for those checks or events, not later states. Plans and agent notes without results are **Inferred** at most. Skip this when absent.
@@ -81,7 +81,7 @@ Resolve cited anchors before answering or saving, especially the controlling dec
 
 ## Compare with a saved snapshot
 
-1. Compare roots, revisions and saved facts to find additions, removals and changes to components and exchanges. Use reliable saved-to-current Git diffs plus index, worktree, relevant untracked and non-Git state. Revisit previously dirty inputs even if now clean or gone. Exclude only identified Atlas outputs from comparisons and dirty checks, not neighboring files.
+1. Compare roots, revisions and saved facts to find added, removed or changed components and exchanges. A rename or move alone doesn't imply replacement. Reuse prior component and exchange IDs and fact `(owner, key)` pairs when they remain valid and evidence supports continuity. Use reliable saved-to-current Git diffs plus index, worktree, relevant untracked and non-Git state. Revisit previously dirty inputs even if now clean or gone. Exclude only identified Atlas outputs from comparisons and dirty checks, not neighboring files.
 2. Check manifest selections, effective configuration, dependencies and run evidence even beyond diffs. Compare values, not just paths, commits or dirty flags. If either state is dirty, history is missing or evidence is unreliable, qualify the comparison and rescan affected paths, not automatically the whole workspace.
 3. Follow changed source, contracts and facts (including additions and removals) through decisions and affected exchanges, including indirect and non-import links. Inspect **both** ends even when the consumer hasn't changed. Stop along a path when evidence rules out further impact; otherwise widen within scope. Explain the basis for stopping or widening and what couldn't be compared.
 
@@ -109,7 +109,7 @@ Write one JSON object with `"format": "system2-atlas/2"`, the `workspace` digest
 - `roots`: `{id, revision, dirty}` per covered root. Use the full commit and a boolean indicating project changes (staged, unstaged or relevant untracked); use `null` where undetermined.
 - `components`: `{id, responsibility, entries:[anchor]}`. Use `<root-id>:<stable local name>` for component and exchange IDs, independent of order and versions.
 - `exchanges`: `{id, producer, consumer, mechanism, contract, timing, authority, failures}`. Each end is `{component, evidence:[anchor]}` with a component ID or `{gap}` explaining the missing end.
-- `facts`: `{owner, key, value, evidence:[anchor]}` keyed by root, component or exchange ID and stable subject (e.g. `config:mode`, `locked:lib`, `index:path`, `work:path`). Keep material decisions, manifest selections, declared/locked/installed versions, effective settings and runs.
+- `facts`: `{owner, key, value, evidence:[anchor]}` keyed by root, component or exchange ID and stable subject (e.g. `config:mode`, `locked:lib`, `index:path`, `work:path`). Keep material decisions, manifest selections, declared/locked/installed versions, effective settings and runs. Store each fact once with only the anchors needed to support it.
 
 An evidence anchor is `{label, root, path, at, state}`: evidence label above, root ID, safe root-relative path (`.` for a file root), symbol/test/key/record and relevant revision or working-state fingerprint/reference. For run evidence add `run:{id, conditions, result, ref}`.
 

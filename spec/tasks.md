@@ -147,6 +147,25 @@ The lead assigns successive fresh test-engineer contexts. Separate fixture setup
 ^CHANGELOG\.md$
 ```
 
+### TASK-008 — PR #1: clarify workspace evidence and continuity
+
+Pi `s2-mxvatadi`, user `09efb48c`, Gate 0 `system2-decision:req-1`: reuse unchanged Gates 1–3 from `s2-mxv6k5uj`, not prior permissions. TASK-005–007 complete at `472005b`; independent audit complete; Gate 4 `system2-decision:req-2` approved TASK-008.
+
+**Owner / Recommended Mode:** docs-release after Gate 4. `interface_policy: none`. **Med:** missed changes or unsupported claims. `write_lease`:
+
+```regex
+^atlas/SKILL\.md$
+```
+
+Use existing `/2` file roots (`.`) for authorized workspace evidence outside members without changing membership. Demonstrated absence requires evidence, not silence. Retain supported component/exchange IDs; deduplicate redundant facts only if useful. **Fast:** check schema, version, permissions and architecture unchanged; `git --no-optional-locks diff --check -- atlas/SKILL.md`.
+
+**Task:** PR checks A–D replace the REQ-024 A–G rerun for this revision only. Sequential fresh test-engineers follow final bytes blind. Operator creates and removes one private disposable non-Git workspace outside Atlas with two clean synthetic local Git histories. Compare inventories, hashes and parsed outputs per request:
+
+- **A** Map config outside both repos; operator changes only that file. `changes` explains impact without writes; refresh updates only the pair (REQ-016–021).
+- **B–D** Manual reader record leaves publisher execution unknown (REQ-023); fresh context retains supported IDs; inspect fact duplication (REQ-017).
+
+Apply relevant security/eval and accuracy checks, then independent code-reviewer for correctness and necessity. Recheck corrections or back out only this delta. Lead updates existing log/status only. PR branch only; no Atlas commit or push without separate Gate 5 choice, no merge or publication.
+
 ## Definition of Done Checklist
 
 - [x] Only leased product changes for local 0.0.2; no tooling, fixtures, generated outputs, registry changes or extra reports shipped.
