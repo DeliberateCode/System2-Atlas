@@ -1,3 +1,5 @@
+> **Current: [v0.0.2 delivery plan](#v002-delivery-plan) (Gate 4 approved).** The v3 plan, decisions, permissions and results below are historical only.
+
 # Atlas v3 — delivery plan
 
 ## Task Graph Overview
@@ -91,3 +93,101 @@ Document installation and explicit invocation per host, direct fallback, default
 | REQ-015 | Failure Modes & Recovery | TASK-001 → TASK-003 (4) + security |
 
 **Focused consistency:** acyclic order, 15 requirements mapped, one eligible writer per path. [Interfaces](interfaces.json) and [module boundaries](module-boundaries.json) stay empty: no code modules. Offline loader discovery verified; live native invocation untested.
+
+---
+
+# v0.0.2 delivery plan
+
+## Task Graph Overview
+
+Pi `s2-mxv6k5uj`, user `95b452fb`: Gates 0–3 approved scope, [context delta](context.md), [requirements](requirements.md#v002-requirements) and [design](design.md) respectively (`system2-decision:req-1` through `system2-decision:req-4` for this objective only). **Gate 4 approved** (`system2-decision:req-5`, this objective) after independent spec-audit, including the format break and disposable test scope. See [delivery evidence](post-execution-log.md#atlas-v002).
+
+One batch, serial writers: Gate 4 → TASK-005 and TASK-007’s VERSION checkpoint → TASK-006 → security-sentinel → eval-engineer → TASK-007 documentation → independent code-reviewer. TASK-006 needs only the metadata checkpoint, not completed documentation. Reviews are read-only, not additional gates.
+
+## Tasks
+
+### TASK-005 — Refine the standalone skill
+
+**Owner / Recommended Mode:** docs-release after Gate 4 (task-approved product Markdown). `interface_policy: breaking with approval`. **High:** a mistaken identity or recovery rule can overwrite a baseline. `write_lease`:
+
+```regex
+^atlas/SKILL\.md$
+```
+
+- Retain explicit routes, compact guidance and safeguards. Apply the design’s physical-anchor digest, separate root IDs, comparable facts and shared fresh generation. **Snapshot `system2-atlas/1` → `system2-atlas/2` is incompatible**: preserve legacy files and offer a fresh destination, never migrate. Keep the guide prefix; require the new footer and coverage, not the marker alone.
+- Separate independent read-only comparison from map eligibility. Apply both-target checks, explicit split repair and guide-first, snapshot-last verified writes. Reconcile bounded passes in one session. Follow changed inputs through unchanged consumers; justify stopping or widening, preserve incomplete scopes and explain decisions, alternatives, interventions and checks.
+- **Fast:** walk routes, identity, dirty-state comparison and recovery branches against the design, including failed readback. Remove conflicting old rules. Leave `atlas/agents/openai.yaml` unchanged; a demonstrated issue needs a scoped lease before any edit.
+
+### TASK-006 — Exercise the final package
+
+**Owner / Recommended Mode:** test-engineer after both fast implementation checks. `interface_policy: none`; `write_lease: []` in Atlas. **Med:** prior knowledge can mask ambiguous instructions. **Task tier:** run the full [A–G validation plan](requirements.md#validation-plan-1), not a prose inspection.
+
+The lead assigns successive fresh test-engineer contexts. Separate fixture setup, operator mutations and host checks from blind read-and-follow runs. Share the disposable workspace across contexts; give runners the trusted skill, ordinary request, scope, destination and safety limits, not expected answers, spec or previous reasoning. Observe actual reads and compare inventories and hashes before/after each request separately from operator edits.
+
+- **A–B:** map writer alone, repeat unchanged, then include the separately versioned file reader and unrelated component. Check misleading claims, rejection, no invented links or self-dirtiness. In one session reconcile both endpoints, build vs runtime, anchors, guide and parsed JSON (`python3.12 -ISB -m json.tool "$out/snapshot.json"` at the selected destination).
+- **C:** change only the writer format in clean history. Repeat `changes` without advancing; require unchanged-reader impact, justified selective reads and a two-file refresh. Map one dirty edit and detect another at the same HEAD; check configuration alone if practical.
+- **D–E:** across fresh contexts vary roots, membership, branch and external output, including reuse, same names and relocation. Check missing checkout and narrowed scope, absent or partial pairs, split generations, legacy, malformed, foreign and unsafe targets. Verify independent comparison or refusal, preservation and explicit safe repair after coverage returns. Check both readbacks, generation and coverage on saves.
+- **F:** answer from the guide first, then check source. Without a guide exercise ask, trace, package and onboard for focused reads, control, alternatives and how to verify a change. Questions and comparisons must write nothing; only map may save the designated pair.
+- **G:** check intact installation, offline discovery and explicit-only controls by host/version on Pi, Claude Code and Codex. Invoke natively only where available and authorized; otherwise exercise direct read-and-follow. Distinguish fallback, listings, policy, live results and untested behavior.
+
+### TASK-007 — Align local version and verified usage
+
+**Recommended Modes by checkpoint:** `interface_policy: none`. **Low:** version drift or overstated verification.
+
+1. **Executor** after Gate 4, before TASK-006: set release metadata to `0.0.2`. **Fast:** read back the single version line. Executor `write_lease`:
+
+```regex
+^VERSION$
+```
+
+2. **Docs-release** after TASK-006 and security/eval review: update usage, destination reuse, incompatibility, recovery and actual verification limits. Preserve changelog history. **Fast:** cross-check examples, links, version and claims against final files and fresh evidence. Docs-release `write_lease`:
+
+```regex
+^README\.md$
+^CHANGELOG\.md$
+```
+
+### TASK-008 — PR #1: clarify workspace evidence and continuity
+
+Pi `s2-mxvatadi`, user `09efb48c`, Gate 0 `system2-decision:req-1`: reuse unchanged Gates 1–3 from `s2-mxv6k5uj`, not prior permissions. TASK-005–007 complete at `472005b`; independent audit complete; Gate 4 `system2-decision:req-2` approved TASK-008.
+
+**Owner / Recommended Mode:** docs-release after Gate 4. `interface_policy: none`. **Med:** missed changes or unsupported claims. `write_lease`:
+
+```regex
+^atlas/SKILL\.md$
+```
+
+Use existing `/2` file roots (`.`) for authorized workspace evidence outside members without changing membership. Demonstrated absence requires evidence, not silence. Retain supported component/exchange IDs; deduplicate redundant facts only if useful. **Fast:** check schema, version, permissions and architecture unchanged; `git --no-optional-locks diff --check -- atlas/SKILL.md`.
+
+**Task:** PR checks A–D replace the REQ-024 A–G rerun for this revision only. Sequential fresh test-engineers follow final bytes blind. Operator creates and removes one private disposable non-Git workspace outside Atlas with two clean synthetic local Git histories. Compare inventories, hashes and parsed outputs per request:
+
+- **A** Map config outside both repos; operator changes only that file. `changes` explains impact without writes; refresh updates only the pair (REQ-016–021).
+- **B–D** Manual reader record leaves publisher execution unknown (REQ-023); fresh context retains supported IDs; inspect fact duplication (REQ-017).
+
+Apply relevant security/eval and accuracy checks, then independent code-reviewer for correctness and necessity. Recheck corrections or back out only this delta. Lead updates existing log/status only. PR branch only; no Atlas commit or push without separate Gate 5 choice, no merge or publication.
+
+## Definition of Done Checklist
+
+- [x] Only leased product changes for local 0.0.2; no tooling, fixtures, generated outputs, registry changes or extra reports shipped.
+- [x] A–G exercised on final skill/policy bytes, required checks satisfied, limitations explicit, temporary resources accounted for.
+- [x] Material findings corrected and re-reviewed; final diff and fresh evidence ready for Gate 5, not a release.
+
+## Execution Notes
+
+- **Isolation:** after Gate 4 only, TASK-006 test engineers may create isolated disposable Git histories, synthetic commits and temporary host homes outside Atlas. Use verified private temporary roots, isolated Git config/identity, working directories and caches; no real credentials, persistent setup or unrelated repositories. Never execute analyzed software. No Atlas Git writes, push, merge or publication. The lead may inspect and verify evidence and arrange cleanup of only those verified temporary resources after use.
+- **Check-only:** governor’s `python3.12 -ISB <installed-compiler> quality discover --project . --format text` found zero checks; no native suite. This does not verify behavior. Use `git --no-optional-locks diff --check` on leased paths and the fast/task checks above; honor applicable required checks if configuration changes. No fixers or extra deep suite.
+- **Evidence:** lead records requests, roles, commands, input revisions/hashes, fixture states, observations, outcomes and limits in the existing [log](post-execution-log.md). Omit secrets, private data and absolute source paths. Prior exercises do not cover the skill at `8ffc2976`. Distinguish passed, failed, errored, unavailable, not_run and not_applicable; missing evidence never passes.
+- **Task-tier reviews:** security-sentinel checks untrusted inputs, privacy, read authority, target ownership, aliases and partial writes. Eval-engineer checks grounding, selective reads and behavioral conclusions against A–G. After docs, independent code-reviewer checks the full diff and evidence for correctness, minimality, consistent interpretation across agents and practical owner value, not proof of human comprehension.
+- **Corrections/backout:** return material findings to the leased owner; undo only that owner’s verified edits, never caller work. Rerun affected checks on changed inputs, re-exercise A–G if skill or policy bytes change, refresh claims and obtain affected re-review before final acceptance. Surface scope changes or unresolved blockers; no optional detours.
+
+## Traceability
+
+| Requirement | Current design section | Delivery and verification |
+|---|---|---|
+| REQ-016 | Workspace identity | TASK-005 → TASK-006 D, E |
+| REQ-017 | Snapshot facts | TASK-005 → TASK-006 A–C |
+| REQ-018–019 | Pair integrity and recovery | TASK-005 → TASK-006 C–E |
+| REQ-020–021 | Selective comparison and coverage | TASK-005 → TASK-006 B–E |
+| REQ-022 | Bounded inspection | TASK-005 → TASK-006 B, C, F |
+| REQ-023 | Owner explanations | TASK-005 → TASK-006 A–C, F |
+| REQ-024 | Verification and delivery | TASK-006 A–G, TASK-007 and reviews |
